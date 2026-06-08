@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7768d8">
+  <title>KSTI期末复习人格测评</title>
+  <style>
+    :root {
+      --ink: #27304a;
+      --muted: #68708a;
+      --primary: #6f63d9;
+      --primary-dark: #5549bd;
+      --blue: #78b7ef;
+      --purple: #bdaaf7;
+      --cream: #fffdf7;
+      --card: rgba(255, 255, 255, 0.9);
+      --line: rgba(111, 99, 217, 0.14);
+      --shadow: 0 20px 55px rgba(72, 64, 143, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(133, 197, 245, 0.34), transparent 28%),
+        radial-gradient(circle at 92% 8%, rgba(193, 171, 248, 0.4), transparent 31%),
+        radial-gradient(circle at 80% 88%, rgba(255, 213, 161, 0.28), transparent 28%),
+        linear-gradient(145deg, #f3f9ff 0%, #f8f3ff 48%, #fffaf0 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      z-index: -1;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(111, 99, 217, 0.12);
+      border-radius: 50%;
+      content: "";
+    }
+
+    body::before {
+      top: -110px;
+      left: -85px;
+    }
+
+    body::after {
+      right: -100px;
+      bottom: -125px;
+      width: 310px;
+      height: 310px;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+    }
+
+    .screen {
+      display: none;
+      width: min(920px, 100%);
+      animation: rise 0.4s ease both;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 30px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .welcome-card {
+      position: relative;
+      display: flex;
+      min-height: min(720px, calc(100vh - 56px));
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(44px, 6vw, 68px) clamp(28px, 7vw, 76px) clamp(32px, 4.5vw, 48px);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .welcome-card::before {
+      position: absolute;
+      top: -58px;
+      right: -48px;
+      width: 165px;
+      height: 165px;
+      border-radius: 54% 46% 44% 56%;
+      background: linear-gradient(135deg, rgba(118, 183, 239, 0.14), rgba(189, 170, 247, 0.22));
+      content: "";
+      transform: rotate(18deg);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: clamp(30px, 4.5vh, 42px);
+      padding: 8px 15px;
+      border: 1px solid rgba(111, 99, 217, 0.15);
+      border-radius: 999px;
+      color: var(--primary-dark);
+      background: rgba(244, 241, 255, 0.92);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #7ebbf0;
+      box-shadow: 0 0 0 5px rgba(126, 187, 240, 0.16);
+    }
+
+    h1 {
+      position: relative;
+      margin: 0;
+      font-size: clamp(36px, 6vw, 66px);
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+    }
+
+    .title-highlight {
+      color: var(--primary);
+    }
+
+    .subtitle {
+      margin: clamp(26px, 4vh, 38px) 0 0;
+      color: #4d5572;
+      font-size: clamp(19px, 2.8vw, 28px);
+      font-weight: 700;
+    }
+
+    .description {
+      max-width: 640px;
+      margin: clamp(18px, 2.8vh, 26px) auto 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .primary-button,
+    .secondary-button {
+      min-height: 54px;
+      border: 0;
+      border-radius: 17px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .primary-button {
+      padding: 0 34px;
+      color: white;
+      background: linear-gradient(135deg, #7569df, #6555c9);
+      box-shadow: 0 12px 24px rgba(97, 82, 199, 0.24);
+    }
+
+    .welcome-card .primary-button {
+      margin-top: clamp(34px, 5vh, 48px);
+    }
+
+    .primary-button:hover {
+      background: linear-gradient(135deg, #685bd3, #5848bb);
+      box-shadow: 0 14px 28px rgba(97, 82, 199, 0.31);
+      transform: translateY(-2px);
+    }
+
+    .primary-button:active,
+    .secondary-button:active,
+    .option-button:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .welcome-footer {
+      width: 100%;
+      margin-top: auto;
+      padding-top: clamp(38px, 6vh, 64px);
+    }
+
+    .small-note {
+      margin: 0;
+      color: #8b91a7;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .author-credit {
+      margin: 8px 0 0;
+      color: #aaa6b7;
+      font-size: 11px;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+    }
+
+    .quiz-shell {
+      padding: clamp(24px, 5vw, 48px);
+    }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 15px;
+    }
+
+    .quiz-brand {
+      color: var(--primary-dark);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .question-count {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      margin-bottom: 38px;
+      border-radius: 999px;
+      background: #ecebf6;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 5%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #78b9ed, #806fe4);
+      transition: width 0.32s ease;
+    }
+
+    .question-title {
+      min-height: 76px;
+      margin: 0 0 24px;
+      font-size: clamp(23px, 3.5vw, 34px);
+      line-height: 1.45;
+    }
+
+    .options {
+      display: grid;
+      gap: 13px;
+    }
+
+    .option-button {
+      display: flex;
+      width: 100%;
+      min-height: 70px;
+      align-items: center;
+      gap: 15px;
+      padding: 13px 18px;
+      border: 1px solid rgba(103, 94, 179, 0.13);
+      border-radius: 18px;
+      color: #39415d;
+      background: rgba(255, 255, 255, 0.88);
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.6;
+      transition: border 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+
+    .option-button:hover,
+    .option-button:focus-visible {
+      border-color: rgba(111, 99, 217, 0.46);
+      outline: none;
+      background: #fbfaff;
+      box-shadow: 0 9px 22px rgba(75, 65, 150, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .option-button.selected {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: #f1efff;
+    }
+
+    .option-letter {
+      display: grid;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 12px;
+      color: #5d55ae;
+      background: #eeecfb;
+      font-weight: 900;
+    }
+
+    .quiz-footer {
+      display: flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+    }
+
+    .back-button {
+      padding: 8px 2px;
+      border: 0;
+      color: #747b94;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .back-button:disabled {
+      visibility: hidden;
+    }
+
+    .next-button {
+      min-height: 44px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 13px;
+      color: white;
+      background: var(--primary);
+      cursor: pointer;
+      font-weight: 800;
+      transition: background 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .next-button:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .next-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.38;
+    }
+
+    .result-card {
+      padding: clamp(27px, 5vw, 54px);
+    }
+
+    .result-hero {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: clamp(24px, 5vw, 52px);
+      align-items: center;
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .type-badge {
+      position: relative;
+      display: grid;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 32px;
+      color: white;
+      background:
+        radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.3), transparent 24%),
+        linear-gradient(145deg, #7bbcec, #7564d5 58%, #9877dd);
+      box-shadow: 0 20px 38px rgba(92, 78, 184, 0.25);
+      font-size: clamp(42px, 6vw, 64px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+    }
+
+    .type-badge::after {
+      position: absolute;
+      right: -28px;
+      bottom: -38px;
+      width: 120px;
+      height: 120px;
+      border: 16px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .result-kicker {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .result-name {
+      margin: 0 0 13px;
+      font-size: clamp(28px, 4vw, 43px);
+      line-height: 1.25;
+    }
+
+    .result-explanation {
+      margin: 0;
+      color: #626a83;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 7px 11px;
+      border-radius: 999px;
+      color: #5e55b0;
+      background: #eeebff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 28px;
+    }
+
+    .result-section {
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(251, 250, 255, 0.74);
+    }
+
+    .result-section.wide {
+      grid-column: 1 / -1;
+    }
+
+    .result-section h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 10px;
+      color: #4d5572;
+      font-size: 16px;
+    }
+
+    .section-icon {
+      display: inline-grid;
+      width: 29px;
+      height: 29px;
+      place-items: center;
+      border-radius: 9px;
+      color: var(--primary-dark);
+      background: #ebe8ff;
+      font-size: 14px;
+    }
+
+    .result-section p {
+      margin: 0;
+      color: #697088;
+      line-height: 1.75;
+    }
+
+    .encouragement {
+      margin: 27px 0 0;
+      padding: 20px 24px;
+      border-radius: 20px;
+      color: #4d477d;
+      background: linear-gradient(110deg, #edf7ff, #f2ecff 60%, #fff5e6);
+      text-align: center;
+      font-size: clamp(17px, 2.4vw, 21px);
+      font-weight: 800;
+      line-height: 1.6;
+    }
+
+    .letter-meaning {
+      margin-top: 28px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(248, 247, 255, 0.76);
+    }
+
+    .letter-meaning h3 {
+      margin: 0 0 17px;
+      font-size: 19px;
+    }
+
+    .letter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .letter-card {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 13px;
+      align-items: center;
+      padding: 15px;
+      border: 1px solid rgba(111, 99, 217, 0.11);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .letter-symbol {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border-radius: 14px;
+      color: white;
+      background: linear-gradient(145deg, #79b9eb, #7665d8);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .letter-card strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #4d5572;
+    }
+
+    .letter-card p {
+      margin: 0;
+      color: #747b91;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 26px;
+    }
+
+    .secondary-button {
+      padding: 0 29px;
+      border: 1px solid rgba(111, 99, 217, 0.22);
+      color: var(--primary-dark);
+      background: white;
+    }
+
+    .secondary-button:hover {
+      border-color: rgba(111, 99, 217, 0.48);
+      background: #f8f6ff;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 720px) {
+      .app {
+        align-items: flex-start;
+        padding: 14px 12px 24px;
+      }
+
+      .card {
+        border-radius: 24px;
+      }
+
+      .welcome-card {
+        margin-top: 3vh;
+        min-height: min(680px, calc(100svh - 50px));
+        padding: 34px 20px 26px;
+      }
+
+      .welcome-card::before {
+        top: -48px;
+        right: -44px;
+        width: 135px;
+        height: 135px;
+      }
+
+      .eyebrow {
+        margin-bottom: 27px;
+        font-size: 12px;
+      }
+
+      h1 {
+        font-size: clamp(34px, 10vw, 46px);
+        line-height: 1.22;
+      }
+
+      .subtitle {
+        margin-top: 24px;
+      }
+
+      .description {
+        margin-top: 17px;
+        font-size: 15px;
+      }
+
+      .welcome-card .primary-button {
+        margin-top: 31px;
+      }
+
+      .welcome-footer {
+        padding-top: 34px;
+      }
+
+      .quiz-shell {
+        padding: 23px 16px;
+      }
+
+      .progress-track {
+        margin-bottom: 27px;
+      }
+
+      .question-title {
+        min-height: 0;
+        margin-bottom: 19px;
+      }
+
+      .option-button {
+        min-height: 64px;
+        padding: 11px 13px;
+        font-size: 15px;
+      }
+
+      .option-letter {
+        flex-basis: 37px;
+        width: 37px;
+        height: 37px;
+      }
+
+      .result-hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        text-align: center;
+      }
+
+      .type-badge {
+        width: min(190px, 60vw);
+        margin: 0 auto;
+      }
+
+      .tags {
+        justify-content: center;
+      }
+
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .result-section.wide {
+        grid-column: auto;
+      }
+
+      .letter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- 开始页 -->
+    <section id="welcomeScreen" class="screen active" aria-labelledby="mainTitle">
+      <div class="card welcome-card">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>中西临252班 · 期末班会互动</div>
+        <h1 id="mainTitle"><span class="title-highlight">KSTI</span>期末复习<br>人格测评</h1>
+        <p class="subtitle">看看你是哪一种期末复习人格？</p>
+        <p class="description">20道轻量小题，发现你的复习习惯与策略偏好。</p>
+
+        <button id="startButton" class="primary-button" type="button">开始测评 · 约3分钟</button>
+        <div class="welcome-footer">
+          <p class="small-note">本测评仅用于学习策略反思与班会互动，不是心理学诊断。</p>
+          <p class="author-credit">KSTI测评框架与题目设计：季倩莹</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 答题页 -->
+    <section id="quizScreen" class="screen" aria-live="polite">
+      <div class="card quiz-shell">
+        <div class="quiz-top">
+          <span class="quiz-brand">KSTI复习人格测评</span>
+          <span id="questionCount" class="question-count">第1/20题</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="答题进度" aria-valuemin="1" aria-valuemax="20">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <h2 id="questionTitle" class="question-title"></h2>
+        <div id="optionsContainer" class="options"></div>
+
+        <div class="quiz-footer">
+          <button id="backButton" class="back-button" type="button">← 上一题</button>
+          <button id="nextButton" class="next-button" type="button" disabled>下一题 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section id="resultScreen" class="screen" aria-live="polite">
+      <div class="card result-card">
+        <div class="result-hero">
+          <div id="typeBadge" class="type-badge">KRSI</div>
+          <div>
+            <p id="resultTypeLine" class="result-kicker">你的KSTI类型：KRSI</p>
+            <h2 id="resultName" class="result-name"></h2>
+            <p id="resultExplanation" class="result-explanation"></p>
+            <div id="resultTags" class="tags"></div>
+          </div>
+        </div>
+
+        <section class="letter-meaning" aria-labelledby="letterMeaningTitle">
+          <h3 id="letterMeaningTitle">你的四个字母代表什么</h3>
+          <div id="letterMeaningGrid" class="letter-grid"></div>
+        </section>
+
+        <div class="result-grid">
+          <article class="result-section">
+            <h3><span class="section-icon">+</span>你的优势</h3>
+            <p id="resultStrengths"></p>
+          </article>
+          <article class="result-section">
+            <h3><span class="section-icon">!</span>风险提醒</h3>
+            <p id="resultRisks"></p>
+          </article>
+          <article class="result-section wide">
+            <h3><span class="section-icon">✓</span>期末复习建议</h3>
+            <p id="resultAdvice"></p>
+          </article>
+        </div>
+
+        <p id="resultEncouragement" class="encouragement"></p>
+        <div class="result-actions">
+          <button id="restartButton" class="secondary-button" type="button">重新测评</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==================== 题目数据 ====================
+    // score: 该选项计入的字母。题目按 K/L、R/N、S/C、I/T 四组排列。
+    const questions = [
+      {
+        text: "复习一门课时，你通常第一步会做什么？",
+        options: [
+          { text: "先看目录和章节关系，搭一个整体框架。", score: "K" },
+          { text: "直接找老师划过的重点，按条目背。", score: "L" },
+          { text: "先把疾病、概念、证型之间的关系画出来。", score: "K" },
+          { text: "先整理可能会考的名词解释、简答题和选择题。", score: "L" }
+        ]
+      },
+      {
+        text: "面对一章内容很多的课程，你更习惯：",
+        options: [
+          { text: "先分清主线，比如病因、机制、表现、诊断、治疗。", score: "K" },
+          { text: "把每个小知识点列成清单，一个个过。", score: "L" },
+          { text: "找出知识之间的因果关系，理解后再记。", score: "K" },
+          { text: "把书上重点句子标出来，按顺序背。", score: "L" }
+        ]
+      },
+      {
+        text: "复习中西医结合类课程时，你更容易记住：",
+        options: [
+          { text: "西医诊疗逻辑和中医辨证逻辑的对应关系。", score: "K" },
+          { text: "每个病的高频考点和固定答案。", score: "L" },
+          { text: "病因病机、临床表现、治法方药之间的链条。", score: "K" },
+          { text: "老师强调过的关键词、方药、分型和鉴别点。", score: "L" }
+        ]
+      },
+      {
+        text: "如果要整理一页复习资料，你会更倾向于：",
+        options: [
+          { text: "做成思维导图或流程图。", score: "K" },
+          { text: "做成重点清单。", score: "L" },
+          { text: "做成“疾病—诊断—辨证—治疗”的结构表。", score: "K" },
+          { text: "做成背诵提纲。", score: "L" }
+        ]
+      },
+      {
+        text: "你最怕哪种复习状态？",
+        options: [
+          { text: "知识点之间没有联系。", score: "K" },
+          { text: "重点太多，不知道背哪个。", score: "L" },
+          { text: "只记住碎片，遇到病例不会分析。", score: "K" },
+          { text: "没有明确考点，感觉复习范围太散。", score: "L" }
+        ]
+      },
+      {
+        text: "你判断自己“会了”的标准通常是：",
+        options: [
+          { text: "合上书能说出来。", score: "R" },
+          { text: "看着笔记觉得熟悉。", score: "N" },
+          { text: "能做对题或讲给别人听。", score: "R" },
+          { text: "再看一遍时觉得都见过。", score: "N" }
+        ]
+      },
+      {
+        text: "复习到后期，你更愿意：",
+        options: [
+          { text: "做题、默写、背后复述。", score: "R" },
+          { text: "反复看书和课件。", score: "N" },
+          { text: "让同学抽问自己。", score: "R" },
+          { text: "把资料再通读一遍。", score: "N" }
+        ]
+      },
+      {
+        text: "遇到不会的内容，你通常会：",
+        options: [
+          { text: "先尝试自己回忆，再翻书确认。", score: "R" },
+          { text: "直接翻书找答案。", score: "N" },
+          { text: "做几道相关题，看自己到底卡在哪里。", score: "R" },
+          { text: "把相关内容重新看一遍。", score: "N" }
+        ]
+      },
+      {
+        text: "考前一天你更可能做什么？",
+        options: [
+          { text: "快速自测重点问题。", score: "R" },
+          { text: "从头到尾再翻一遍资料。", score: "N" },
+          { text: "看错题、默写框架、背高频问答。", score: "R" },
+          { text: "看老师课件，增强熟悉感。", score: "N" }
+        ]
+      },
+      {
+        text: "你觉得最有安全感的复习方式是：",
+        options: [
+          { text: "自己能完整说出答案。", score: "R" },
+          { text: "笔记都看过很多遍。", score: "N" },
+          { text: "常考题型都练过。", score: "R" },
+          { text: "重点都划出来了。", score: "N" }
+        ]
+      },
+      {
+        text: "期末复习开始时，你通常：",
+        options: [
+          { text: "提前列计划，每天完成一部分。", score: "S" },
+          { text: "先观望，等考试近了再集中复习。", score: "C" },
+          { text: "分几轮复习：通读、重点、做题、查漏。", score: "S" },
+          { text: "最后几天效率最高，前面很难进入状态。", score: "C" }
+        ]
+      },
+      {
+        text: "如果距离考试还有两周，你会：",
+        options: [
+          { text: "每天复习一点，避免堆到最后。", score: "S" },
+          { text: "先处理别的事情，考前再说。", score: "C" },
+          { text: "安排每门课至少过两轮。", score: "S" },
+          { text: "等老师划重点后再全力冲刺。", score: "C" }
+        ]
+      },
+      {
+        text: "你认为自己的最佳复习节奏是：",
+        options: [
+          { text: "稳定推进，少量多次。", score: "S" },
+          { text: "压力来了才有动力。", score: "C" },
+          { text: "先粗后细，多次重复。", score: "S" },
+          { text: "考前集中背，记得更快。", score: "C" }
+        ]
+      },
+      {
+        text: "你最容易出现的问题是：",
+        options: [
+          { text: "计划太满，偶尔执行不完。", score: "S" },
+          { text: "前期拖延，后期熬夜。", score: "C" },
+          { text: "复习轮次安排不均衡。", score: "S" },
+          { text: "最后几天任务爆炸。", score: "C" }
+        ]
+      },
+      {
+        text: "如果今天复习状态不好，你会：",
+        options: [
+          { text: "调整计划，保留最低任务量。", score: "S" },
+          { text: "干脆明天再开始。", score: "C" },
+          { text: "改成轻量任务，比如看错题或背框架。", score: "S" },
+          { text: "晚上补回来，哪怕熬夜。", score: "C" }
+        ]
+      },
+      {
+        text: "你更喜欢的复习环境是：",
+        options: [
+          { text: "一个人安静复习。", score: "I" },
+          { text: "和同学一起复习，有氛围。", score: "T" },
+          { text: "自己先学懂，再选择性讨论。", score: "I" },
+          { text: "边讨论边发现问题。", score: "T" }
+        ]
+      },
+      {
+        text: "遇到难点时，你通常：",
+        options: [
+          { text: "自己查书、查资料解决。", score: "I" },
+          { text: "问同学或一起讨论。", score: "T" },
+          { text: "先独立思考，再找人确认。", score: "I" },
+          { text: "直接组队把问题讲清楚。", score: "T" }
+        ]
+      },
+      {
+        text: "对你来说，小组复习最大的价值是：",
+        options: [
+          { text: "偶尔校正自己的理解。", score: "I" },
+          { text: "有人监督，不容易摆烂。", score: "T" },
+          { text: "通过给别人讲题巩固知识。", score: "I" },
+          { text: "大家一起押重点、互相提醒。", score: "T" }
+        ]
+      },
+      {
+        text: "你最适合哪种复习方式？",
+        options: [
+          { text: "戴耳机或在安静教室独立学习。", score: "I" },
+          { text: "几个人一起在教室复习。", score: "T" },
+          { text: "自己整理后，找同学互问十分钟。", score: "I" },
+          { text: "小组分工整理资料。", score: "T" }
+        ]
+      },
+      {
+        text: "考前你最需要的是：",
+        options: [
+          { text: "安静和不被打扰。", score: "I" },
+          { text: "班级复习氛围。", score: "T" },
+          { text: "有人帮我抽问和校正答案。", score: "I" },
+          { text: "有同学一起冲刺，互相提醒进度。", score: "T" }
+        ]
+      }
+    ];
+
+    // ==================== 16种结果数据 ====================
+    // 每种类型包含：名称、解释、优势、风险、建议、鼓励语和展示标签。
+    const results = {
+      KRSI: {
+        name: "稳态框架学者型",
+        explanation: "你喜欢先搭知识框架，再用自测和复述检验掌握；复习节奏稳定，也享受独立思考。你追求的不是“看过”，而是真正把知识变成自己的。",
+        strengths: "逻辑清楚、理解深入，能把零散考点连成体系；自测意识强，复习计划通常也比较可靠。",
+        risks: "可能花太多时间追求框架完整，或在一个难点上钻得太深，压缩了覆盖其他考点的时间。",
+        advice: "给每门课设定“框架完成时限”，之后立即进入闭卷复述和真题检测。考前优先补高频漏洞，不再大改整套笔记。",
+        encouragement: "稳稳搭好每一层，你的知识大厦经得起期末检验。",
+        tags: ["框架力强", "适合自测", "稳定推进"]
+      },
+      KRST: {
+        name: "讲题领航员型",
+        explanation: "你擅长把知识整理成清晰结构，再通过讲题、互问和讨论确认掌握。稳定的节奏加上同伴反馈，让你常常成为复习小组里的主心骨。",
+        strengths: "理解有体系、输出能力强，能在讲解中迅速发现自己和同学的知识盲区。",
+        risks: "容易把时间用在帮助别人或组织讨论上，自己的薄弱章节反而没获得足够的独立训练。",
+        advice: "采用“先独立自测、后限时共学”：每次讨论控制主题和时长，结束后单独完成一轮错题回收。",
+        encouragement: "会讲清楚的人，也一定能把自己的考场思路走清楚。",
+        tags: ["讲题达人", "团队增益", "节奏稳定"]
+      },
+      KRCI: {
+        name: "临门框架突击型",
+        explanation: "你习惯在压力到来时迅速抓主线、搭框架，并靠做题或复述快速确认掌握。独立冲刺时，你的专注和整合速度很有爆发力。",
+        strengths: "抓重点快、临场整合能力强，能在有限时间里迅速建立课程全貌并找出关键漏洞。",
+        risks: "启动偏晚时，框架可能只有骨架没有细节；连续高强度独自复习也容易疲劳和熬夜。",
+        advice: "把冲刺拆成“框架—自测—补漏”三个短循环。先保住高频考点和基本分，并设定最晚停止时间，避免用睡眠换熟悉感。",
+        encouragement: "你的爆发力很强，再提前一点启动，就会更从容。",
+        tags: ["快速建模", "冲刺高效", "需要防熬夜"]
+      },
+      KRCT: {
+        name: "考前指挥官型",
+        explanation: "越临近考试，你越能调动状态：搭框架、抓重点、组织互测、推动小组冲刺。你很会把有限时间和团队资源集中到关键问题上。",
+        strengths: "目标感强、反应快，既能整合知识，也能通过提问和讨论带动全组查漏补缺。",
+        risks: "容易高估最后几天的容量，讨论一热闹就忽略个人错题；过度指挥还可能让自己没有安静消化时间。",
+        advice: "每天先留一段不可打扰的个人自测，再安排小组攻坚。列出必须拿下的考点，讨论只围绕清单推进。",
+        encouragement: "把指挥全场的能量，也留一份给自己的稳定节奏。",
+        tags: ["统筹力强", "善于互测", "控制冲刺量"]
+      },
+      KNSI: {
+        name: "安静整理型",
+        explanation: "你偏爱安静地梳理课程结构，通过看书、整理笔记和系统归纳逐步吸收知识。稳定的节奏让你有时间把资料内化成清晰、完整的理解。",
+        strengths: "资料整理能力强、知识熟悉度高，适合打基础和系统归纳；耐心细致，复习过程通常稳定而有秩序。",
+        risks: "容易出现“看过了就以为会了”的错觉，因此需要适当增加自测、默写和讲题，确认知识能被主动调用。",
+        advice: "保留你的阅读整理节奏，每完成一个小节就合上资料写出三个关键词，晚间再用空白纸复原框架。",
+        encouragement: "你的整理已经很扎实，合上书的那一步会让它真正属于你。",
+        tags: ["系统归纳", "基础扎实", "增加主动提取"]
+      },
+      KNST: {
+        name: "资料统筹型",
+        explanation: "你喜欢提前规划，通过阅读、归纳和整理笔记吸收知识，也乐于和同学共享资料、交流理解。你常能把分散内容统筹成清晰的复习地图。",
+        strengths: "资料整理能力强、知识熟悉度高，适合打基础和系统归纳；协作意识突出，能利用不同视角完善知识结构。",
+        risks: "容易出现“看过了就以为会了”的错觉，因此需要适当增加自测、默写和讲题；资料来源过多时也要及时收束。",
+        advice: "尽早确定一份核心资料，每次共享或讨论后安排10分钟无资料复述，用输出结果决定下一步补哪里。",
+        encouragement: "好资料是地图，主动回忆才是你真正走过的路。",
+        tags: ["资料统筹", "系统归纳", "共享互补"]
+      },
+      KNCI: {
+        name: "深夜看书型",
+        explanation: "你倾向独自阅读、整理和归纳知识，越到考前越容易进入专注状态。集中梳理资料能帮助你快速建立课程的整体认识。",
+        strengths: "资料整理能力强、知识熟悉度高，适合快速打基础和系统归纳；独立性强，能在短时间内沉浸吸收大量内容。",
+        risks: "容易出现“看过了就以为会了”的错觉，因此需要增加自测、默写和讲题；同时注意避免冲刺过晚影响睡眠。",
+        advice: "每阅读20分钟就停5分钟闭卷写要点，把最难内容放在清醒时段，并在考前两晚逐步恢复稳定作息。",
+        encouragement: "别只让知识在眼前经过，也让它从你的脑海里主动走出来。",
+        tags: ["独立内化", "集中归纳", "需要防熬夜"]
+      },
+      KNCT: {
+        name: "氛围冲刺型",
+        explanation: "你喜欢在考前的集体氛围中阅读、整理和交换资料，通过讨论吸收不同视角，再快速归纳出课程重点。",
+        strengths: "资料整理能力强、知识熟悉度高，适合快速打基础和系统归纳；善于借助共学环境补齐信息。",
+        risks: "容易出现“看过了就以为会了”的错觉，因此需要增加自测、默写和讲题；新资料过多时也容易分散重点。",
+        advice: "小组先统一一份核心资料，每轮共学后立刻各自闭卷写框架，再通过互相讲题确认真正掌握。",
+        encouragement: "借到集体的风，也要握稳自己的方向。",
+        tags: ["共学内化", "资料整合", "及时自测"]
+      },
+      LRSI: {
+        name: "刷题猎手型",
+        explanation: "你喜欢把考点拆成清单，提前稳定推进，再用做题、默写和复述逐项验收。每划掉一个薄弱点，都会让你更踏实。",
+        strengths: "目标明确、执行力强，擅长通过题目定位漏洞，高频考点和固定题型通常掌握得很牢。",
+        risks: "可能过度追求刷题数量，对知识之间的联系和病例综合分析关注不足，错题也可能只改答案不追原因。",
+        advice: "给错题标注“错因”和关联知识，每完成一组清单就画一张小型关系图。数量之外，也检查能否解释为什么。",
+        encouragement: "每一道认真复盘的题，都在把你的得分变得更确定。",
+        tags: ["执行力强", "题感在线", "补足知识联系"]
+      },
+      LRST: {
+        name: "互测战神型",
+        explanation: "你擅长按考点清单推进，用互相提问、讲题和练习来检验效果。稳定的计划和同伴互动，让复习既有反馈也有动力。",
+        strengths: "检测意识强、覆盖考点全面，能在高频互测中快速暴露盲区，也能带动同伴保持节奏。",
+        risks: "容易偏向大家都爱问的高频题，冷门或综合性内容可能被遗漏；讨论热度也可能替代独立书写。",
+        advice: "建立个人错题清单和小组随机题库，互测时加入病例分析与限时书写。每晚单独回收当天答错的题。",
+        encouragement: "敢于被问住的人，最有机会在考场上答得稳。",
+        tags: ["互测高效", "考点清晰", "重视错题回收"]
+      },
+      LRCI: {
+        name: "清单突击手型",
+        explanation: "你在考前会迅速锁定重点，把任务拆成一项项清单，并通过做题或背后复述快速清除。一个人冲刺时尤其利落。",
+        strengths: "行动直接、重点意识强，能在短时间内提高高频知识的命中率，完成任务的反馈感也很强。",
+        risks: "清单太长时容易只求“过完”，忽略真正掌握；连续独立突击还可能卡在难题上却无人校正。",
+        advice: "把清单分成“必须会、争取会、可放弃”三级，每项必须用一次闭卷输出验收。遇到卡点超过15分钟就及时求助。",
+        encouragement: "清单不是压力墙，而是你一格一格拿回主动权的路线图。",
+        tags: ["重点明确", "独立冲刺", "清单分级"]
+      },
+      LRCT: {
+        name: "组队冲刺王型",
+        explanation: "你越到考前越擅长和同学按考点分工、互测、刷题。明确的任务和热烈的团队节奏能迅速点燃你的效率。",
+        strengths: "启动快、团队适应力强，善于分工覆盖大量考点，并通过即时问答快速纠正错误。",
+        risks: "容易把希望寄托在最后冲刺和队友整理上；节奏过快时，知道答案却未必能独立完整表达。",
+        advice: "分工整理之后必须交叉验收，每个人都要独立回答全部核心题。小组结束前留出安静的个人复盘时间。",
+        encouragement: "一起冲刺很有力量，独立拿下每一道题才是最终胜利。",
+        tags: ["组队高能", "互测提速", "保留个人复盘"]
+      },
+      LNSI: {
+        name: "默默背书型",
+        explanation: "你习惯提前按重点清单安静推进，通过阅读、标注、整理和复看逐步吸收知识。稳定、少干扰的环境最能让你安心积累。",
+        strengths: "资料整理能力强、知识熟悉度高，适合打基础和系统归纳；耐心踏实，对细碎考点的覆盖较全面。",
+        risks: "容易出现“看过了就以为会了”的错觉，因此需要增加自测、默写和讲题，提升知识的主动调用能力。",
+        advice: "保留清单式阅读的优势，同时把每条重点改写成问题，遮住答案再回答，并定期抽取旧清单默写。",
+        encouragement: "你已经积累了很多，再多一次主动说出来，就会更牢。",
+        tags: ["踏实细致", "清单内化", "加强主动回忆"]
+      },
+      LNST: {
+        name: "笔记共享型",
+        explanation: "你喜欢按重点清单阅读和整理，也乐于和同学交换笔记、共同归纳。共享资料和班级氛围能帮助你持续吸收并完善知识。",
+        strengths: "资料整理能力强、知识熟悉度高，适合打基础和系统归纳；覆盖面广，能借助协作及时补齐信息。",
+        risks: "容易出现“看过了就以为会了”的错觉，因此需要增加自测、默写和讲题；笔记来源过多时要注意统一版本。",
+        advice: "确定一份自己的主清单，其他资料只用于补漏；共享笔记后加入抽问和讲题，并记录暂时答不出的内容。",
+        encouragement: "共享让资料更完整，主动回答让你的掌握更完整。",
+        tags: ["笔记归纳", "互助内化", "建立主清单"]
+      },
+      LNCI: {
+        name: "专注内化型",
+        explanation: "你常在临近考试时独自集中阅读重点、整理清单，通过归纳和复看快速吸收知识。安静环境有助于你保持专注。",
+        strengths: "资料整理能力强、知识熟悉度高，适合快速打基础和系统归纳；能在有限时间内集中处理大量内容。",
+        risks: "容易出现“看过了就以为会了”的错觉，因此需要增加自测、默写和讲题；集中冲刺时也要兼顾睡眠。",
+        advice: "围绕核心清单阅读整理，每完成一页就合上资料写或说出要点，再用短时自测确认吸收效果。",
+        encouragement: "你的内化能力正在积累，主动输出会让它更可靠。",
+        tags: ["专注吸收", "清单归纳", "增加自测"]
+      },
+      LNCT: {
+        name: "共学内化型",
+        explanation: "考前集体氛围最能推动你行动，你喜欢和同学交换重点、共读资料、归纳笔记，并在互相提醒中持续吸收知识。",
+        strengths: "资料整理能力强、知识熟悉度高，适合快速打基础和系统归纳；善于获得同伴支持并汇总重点。",
+        risks: "容易出现“看过了就以为会了”的错觉，因此需要增加自测、默写和讲题；同时避免被新资料和他人进度分散注意。",
+        advice: "小组只保留核心清单，采用“10分钟各自整理、5分钟互相讲题”的节奏，最后单独默写关键内容。",
+        encouragement: "同伴让复习更有力量，主动输出让你的掌握更加确定。",
+        tags: ["共学吸收", "重点归纳", "互问巩固"]
+      }
+    };
+
+    // 仅在结果页展示的字母释义，封面页和答题页不会提前暴露。
+    const letterMeanings = {
+      K: {
+        name: "框架型",
+        description: "擅长通过结构、流程和知识关系理解内容。"
+      },
+      L: {
+        name: "清单型",
+        description: "擅长通过重点清单和考点条目推进复习。"
+      },
+      R: {
+        name: "提取型",
+        description: "擅长通过自测、默写、做题和讲题巩固知识。"
+      },
+      N: {
+        name: "内化型",
+        description: "擅长通过阅读、整理、归纳和复看资料吸收知识。"
+      },
+      S: {
+        name: "间隔型",
+        description: "适合提前规划、多轮复习和分散记忆。"
+      },
+      C: {
+        name: "冲刺型",
+        description: "适合短期集中突破，但要防止熬夜和遗漏。"
+      },
+      I: {
+        name: "独学型",
+        description: "适合安静独立复习。"
+      },
+      T: {
+        name: "共学型",
+        description: "适合同伴互问、讨论和组队复习。"
+      }
+    };
+
+    const screens = {
+      welcome: document.getElementById("welcomeScreen"),
+      quiz: document.getElementById("quizScreen"),
+      result: document.getElementById("resultScreen")
+    };
+
+    const questionCount = document.getElementById("questionCount");
+    const progressFill = document.getElementById("progressFill");
+    const questionTitle = document.getElementById("questionTitle");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const backButton = document.getElementById("backButton");
+    const nextButton = document.getElementById("nextButton");
+
+    let currentQuestion = 0;
+    let answers = [];
+    let isTransitioning = false;
+
+    function showScreen(screenName) {
+      Object.values(screens).forEach((screen) => screen.classList.remove("active"));
+      screens[screenName].classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startQuiz() {
+      currentQuestion = 0;
+      answers = [];
+      showScreen("quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const question = questions[currentQuestion];
+      const letters = ["A", "B", "C", "D"];
+      const progress = ((currentQuestion + 1) / questions.length) * 100;
+
+      questionCount.textContent = `第${currentQuestion + 1}/${questions.length}题`;
+      progressFill.style.width = `${progress}%`;
+      progressFill.parentElement.setAttribute("aria-valuenow", currentQuestion + 1);
+      questionTitle.textContent = question.text;
+      backButton.disabled = currentQuestion === 0;
+      nextButton.disabled = answers[currentQuestion] === undefined;
+      nextButton.textContent = currentQuestion === questions.length - 1 ? "查看结果 →" : "下一题 →";
+      optionsContainer.innerHTML = "";
+
+      question.options.forEach((option, optionIndex) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option-button";
+        button.innerHTML = `
+          <span class="option-letter">${letters[optionIndex]}</span>
+          <span>${option.text}</span>
+        `;
+        if (answers[currentQuestion] === optionIndex) {
+          button.classList.add("selected");
+        }
+        button.addEventListener("click", () => selectAnswer(optionIndex, button));
+        optionsContainer.appendChild(button);
+      });
+    }
+
+    function selectAnswer(optionIndex, selectedButton) {
+      if (isTransitioning) return;
+      answers[currentQuestion] = optionIndex;
+      optionsContainer.querySelectorAll("button").forEach((button) => {
+        button.classList.remove("selected");
+      });
+      selectedButton.classList.add("selected");
+      nextButton.disabled = false;
+    }
+
+    function goNext() {
+      if (answers[currentQuestion] === undefined || isTransitioning) return;
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion += 1;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function goBack() {
+      if (currentQuestion === 0 || isTransitioning) return;
+      currentQuestion -= 1;
+      renderQuestion();
+    }
+
+    function calculateType() {
+      const scores = { K: 0, L: 0, R: 0, N: 0, S: 0, C: 0, I: 0, T: 0 };
+
+      answers.forEach((answerIndex, questionIndex) => {
+        const letter = questions[questionIndex].options[answerIndex].score;
+        scores[letter] += 1;
+      });
+
+      // 使用 >= 实现平分时默认选择每个维度的前一个字母：K、R、S、I。
+      return [
+        scores.K >= scores.L ? "K" : "L",
+        scores.R >= scores.N ? "R" : "N",
+        scores.S >= scores.C ? "S" : "C",
+        scores.I >= scores.T ? "I" : "T"
+      ].join("");
+    }
+
+    function showResult() {
+      const type = calculateType();
+      const result = results[type];
+
+      document.getElementById("typeBadge").textContent = type;
+      document.getElementById("resultTypeLine").textContent = `你的KSTI类型：${type}`;
+      document.getElementById("resultName").textContent = result.name;
+      document.getElementById("resultExplanation").textContent = result.explanation;
+      document.getElementById("resultStrengths").textContent = result.strengths;
+      document.getElementById("resultRisks").textContent = result.risks;
+      document.getElementById("resultAdvice").textContent = result.advice;
+      document.getElementById("resultEncouragement").textContent = `“${result.encouragement}”`;
+      document.getElementById("resultTags").innerHTML = result.tags
+        .map((tag) => `<span class="tag">${tag}</span>`)
+        .join("");
+      document.getElementById("letterMeaningGrid").innerHTML = type
+        .split("")
+        .map((letter) => {
+          const meaning = letterMeanings[letter];
+          return `
+            <article class="letter-card">
+              <span class="letter-symbol">${letter}</span>
+              <div>
+                <strong>${meaning.name}</strong>
+                <p>${meaning.description}</p>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      showScreen("result");
+    }
+
+    document.getElementById("startButton").addEventListener("click", startQuiz);
+    document.getElementById("restartButton").addEventListener("click", startQuiz);
+    backButton.addEventListener("click", goBack);
+    nextButton.addEventListener("click", goNext);
+
+    document.addEventListener("keydown", (event) => {
+      if (!screens.quiz.classList.contains("active") || isTransitioning) return;
+      const key = event.key.toUpperCase();
+      const optionIndex = ["A", "B", "C", "D"].indexOf(key);
+      if (optionIndex !== -1) {
+        const button = optionsContainer.children[optionIndex];
+        if (button) selectAnswer(optionIndex, button);
+      } else if (event.key === "ArrowLeft") {
+        goBack();
+      } else if (event.key === "Enter" || event.key === "ArrowRight") {
+        goNext();
+      }
+    });
+  </script>
+</body>
+</html>
